@@ -1,0 +1,22 @@
+name: Release
+
+# main -> ghcr.io/indietasten/anti-yank:sha-<short> and :edge, then the lab redeploys the anti-yank stack at
+# https://anti-yank.indietasten.net; this run fails if it doesn't come up healthy (shared image.yml of
+# InDieTasten/.github).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  image:
+    uses: InDieTasten/.github/.github/workflows/image.yml@main
+    with:
+      image: anti-yank
+      stack: anti-yank
+      url: https://anti-yank.indietasten.net
